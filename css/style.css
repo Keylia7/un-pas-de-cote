@@ -1,0 +1,165 @@
+    :root {
+      --black: #0a0a0a;
+      --yellow-spot: #f5c842;
+      --red-spot: #c0392b;
+      --white-scene: #f0ead6;
+      --grey-stage-direction: #888880;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--black);
+      color: var(--white-scene);
+      font-family: 'Courier Prime', monospace;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 35% 55% at 5% 0%, rgba(245, 200, 66, 0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 35% 55% at 95% 0%, rgba(192, 57, 43, 0.09) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .site-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(1rem, 3vw, 1.4rem);
+      letter-spacing: 0.35em;
+      color: var(--grey-stage-direction);
+      text-transform: uppercase;
+      margin-bottom: 72px;
+      opacity: 0;
+      animation: appearing 1s ease forwards;
+      animation-delay: 0.3s;
+    }
+
+    .grid {
+      display: flex;
+      gap: 0;
+      opacity: 0;
+      animation: appearing 1s ease forwards;
+      animation-delay: 0.8s;
+    }
+
+    @keyframes appearing {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      display: block;
+      text-decoration: none;
+      width: 130px;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover { transform: translateY(-8px); }
+
+    .card:hover .card-light-yellow { opacity: 1; }
+    .card:hover .card-light-red  { opacity: 1; }
+    .card:hover .card-title        { color: var(--white-scene); }
+    .card:hover .card-author       { color: rgba(240, 234, 214, 0.6); }
+
+    .card-light-yellow,
+    .card-light-red {
+      position: absolute;
+      top: -30px;
+      width: 60px;
+      height: 200px;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+      filter: blur(22px);
+      border-radius: 50%;
+    }
+
+    .card-light-yellow {
+      left: -10px;
+      background: rgba(245, 200, 66, 0.25);
+    }
+
+    .card-light-red {
+      right: -10px;
+      background: rgba(192, 57, 43, 0.3);
+    }
+
+    .card-cover {
+      width: 110px;
+      height: 165px;
+      margin: 0 auto 16px;
+      padding: 0;
+      background: linear-gradient(135deg, #1a0a0a 0%, #2d1515 50%, #1a0a0a 100%);
+      border: 1px solid rgba(245, 200, 66, 0.2);
+      box-shadow:
+        -4px 0 12px rgba(245, 200, 66, 0.08),
+         4px 0 12px rgba(192, 57, 43, 0.1),
+         0 12px 30px rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .card:hover .card-cover {
+      border-color: rgba(245, 200, 66, 0.45);
+      box-shadow:
+        -6px 0 20px rgba(245, 200, 66, 0.18),
+         6px 0 20px rgba(192, 57, 43, 0.22),
+         0 16px 40px rgba(0, 0, 0, 0.8);
+    }
+
+    .card-cover::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to right,
+        rgba(245, 200, 66, 0.05) 0%,
+        transparent 50%,
+        rgba(192, 57, 43, 0.07) 100%
+      );
+    }
+
+    .card-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      color: rgba(240, 234, 214, 0.75);
+      text-align: center;
+      line-height: 1.2;
+      margin-bottom: 5px;
+      transition: color 0.4s ease;
+    }
+
+    .card-author {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      color: rgba(136, 136, 128, 0.7);
+      text-align: center;
+      text-transform: uppercase;
+      transition: color 0.4s ease;
+    }
