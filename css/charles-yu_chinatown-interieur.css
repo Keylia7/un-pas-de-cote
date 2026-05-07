@@ -358,7 +358,7 @@
   }
 
   .character.reader {
-    color: #d4c5a0;
+    color: var(--red-spot);
   }
 
   .stage_direction {
