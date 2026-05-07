@@ -8,6 +8,31 @@
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
+    .signature {
+      text-align: left;
+      margin-bottom: 24px;
+      line-height: 1;
+    }
+
+    .signature-up {
+      display: block;
+      font-family: 'Courier Prime', monospace;
+      font-style: italic;
+      font-size: clamp(0.7rem, 1.5vw, 0.85rem);
+      letter-spacing: 0.25em;
+      color: rgba(240, 234, 214, 0.5);
+      margin-bottom: 4px;
+    }
+
+    .signature-down {
+      display: block;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      letter-spacing: 0.3em;
+      color: var(--yellow-spot);
+      padding-left: 2.5em;
+    }
+
     body {
       background: var(--black);
       color: var(--white-scene);
@@ -29,6 +54,7 @@
         radial-gradient(ellipse 35% 55% at 95% 0%, rgba(192, 57, 43, 0.09) 0%, transparent 70%);
       pointer-events: none;
     }
+
 
     .site-title {
       font-family: 'Bebas Neue', sans-serif;

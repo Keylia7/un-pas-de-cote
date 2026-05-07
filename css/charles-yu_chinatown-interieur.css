@@ -398,27 +398,6 @@
     margin: 48px 0;
   }
 
-  footer {
-    max-width: var(--width);
-    margin: 80px auto 0;
-    padding: 0 24px;
-    border-top: 1px solid rgba(240, 234, 214, 0.06);
-    padding-top: 32px;
-    position: relative;
-    z-index: 1;
-    opacity: 0;
-    animation: monterDoux 1s ease forwards;
-    animation-delay: 0.5s;
-  }
-
-  .footer-text {
-    font-family: 'Courier Prime', monospace;
-    font-size: 0.7rem;
-    letter-spacing: 0.15em;
-    color: rgba(240, 234, 214, 0.2);
-    text-transform: uppercase;
-  }
-
   /* Responsive */
   @media (max-width: 600px) {
     .book-presentation { flex-direction: column; gap: 24px; }
