@@ -1,5 +1,10 @@
 :root {
     --width: 680px;
+    --black: #0a0a0a;
+    --yellow-spot: #f5c842;
+    --red-spot: #c0392b;
+    --white-scene: #f0ead6;
+    --grey-stage-direction: #888880;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
