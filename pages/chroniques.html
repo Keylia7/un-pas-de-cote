@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <base href="./../">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chroniques — Un pas de côté</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/chroniques.css">
+</head>
+<body>
+
+  <div class="world-chroniques" id="world-chroniques">
+
+    <div class="categories" id="categories"></div>
+
+    <div class="cards-hand" id="cards-hand"></div>
+
+    <div class="eye-wrap" id="eye-wrap">
+      <svg class="eye-svg" id="eye-svg" viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+
+        <!-- Paupière supérieure — s'étire vers la droite sans se fermer -->
+        <path
+            d="M 20 45 Q 100 0 170 45 L 205 45"
+            fill="none" stroke="rgba(220,205,175,0.65)"
+            stroke-width="8" stroke-linecap="round"/>
+
+        <!-- Paupière inférieure — s'étire vers la droite sans rejoindre le haut -->
+        <path
+            d="M 20 65 Q 100 90 160 58 L 205 62"
+            fill="none" stroke="rgba(220,205,175,0.45)"
+            stroke-width="3" stroke-linecap="round"/>
+
+        <!-- Larme stylisée sous l'oeil — côté gauche -->
+        <path
+            d="M 38 72 L 45 85 L 38 95"
+            fill="none" stroke="rgba(220,205,175,0.35)"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Ligne décorative descendante -->
+        <path
+            d="M 140 66 L 148 78 L 155 72 L 153 88"
+            fill="none" stroke="rgba(220,205,175,0.3)"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Iris — cercle incomplet, légèrement excentré vers la droite -->
+        <circle
+            cx="95" cy="50" r="25"
+            fill="none" stroke="rgba(220,205,175,0.5)"
+            stroke-width="2"
+            stroke-dasharray="106 45"
+            />
+
+        <!-- Pupille -->
+        <circle
+            cx="95" cy="50" r="5"
+            fill="rgba(220,205,175,0.25)"/>
+
+        <!-- Reflet dans la pupille -->
+        <circle
+            cx="97" cy="48" r="1.5"
+            fill="rgba(255,248,235,0.7)"/>
+
+        </svg>
+      <div class="eye-label">nouveau tirage</div>
+    </div>
+
+  </div>
+
+  <script src="js/chroniques.js"></script>
+  <script src="js/header.js"></script>
+
+</body>
+</html>

@@ -1,191 +1,188 @@
-    :root {
-      --black: #0a0a0a;
-      --yellow-spot: #f5c842;
-      --red-spot: #c0392b;
-      --white-scene: #f0ead6;
-      --grey-stage-direction: #888880;
-    }
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Lora:ital@0;1&display=swap');
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-    .signature {
-      text-align: left;
-      margin-bottom: 24px;
-      line-height: 1;
-    }
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow-y: hidden;
+  overflow-x: hidden;
+}
 
-    .signature-up {
-      display: block;
-      font-family: 'Courier Prime', monospace;
-      font-style: italic;
-      font-size: clamp(0.7rem, 1.5vw, 0.85rem);
-      letter-spacing: 0.25em;
-      color: rgba(240, 234, 214, 0.5);
-      margin-bottom: 4px;
-    }
+/**----------------------------- **/
+/**          HEADER STYLE        **/
+/**----------------------------- **/
+.nav-back {
+    position: fixed;
+    top: 24px;
+    left: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    text-decoration: none;
+    opacity: 0.6;
+    transition: opacity 0.3s ease;
+    z-index: 100;
+}
 
-    .signature-down {
-      display: block;
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
-      letter-spacing: 0.3em;
-      color: var(--yellow-spot);
-      padding-left: 2.5em;
-    }
+.nav-back svg {
+    display: block;
+}
 
-    body {
-      background: var(--black);
-      color: var(--white-scene);
-      font-family: 'Courier Prime', monospace;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
+.nav-back:hover {
+    opacity: 1;
+}
 
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 35% 55% at 5% 0%, rgba(245, 200, 66, 0.07) 0%, transparent 70%),
-        radial-gradient(ellipse 35% 55% at 95% 0%, rgba(192, 57, 43, 0.09) 0%, transparent 70%);
-      pointer-events: none;
-    }
+.world {
+  background: #0c0f0a;
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
 
+.vline {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0.8px;
+  background: rgba(220, 205, 175, 0.28);
+  transition: height 1.1s cubic-bezier(0.7, 0, 0.3, 1);
+}
 
-    .site-title {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(1rem, 3vw, 1.4rem);
-      letter-spacing: 0.35em;
-      color: var(--grey-stage-direction);
-      text-transform: uppercase;
-      margin-bottom: 72px;
-      opacity: 0;
-      animation: appearing 1s ease forwards;
-      animation-delay: 0.3s;
-    }
+.vline-top {
+  top: 0;
+  height: 50%;
+}
 
-    .grid {
-      display: flex;
-      gap: 0;
-      opacity: 0;
-      animation: appearing 1s ease forwards;
-      animation-delay: 0.8s;
-    }
+.vline-bot {
+  bottom: 0;
+  height: 50%;
+}
 
-    @keyframes appearing {
-      from { opacity: 0; transform: translateY(14px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
+#vine-path {
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 
-    .card {
-      display: block;
-      text-decoration: none;
-      width: 130px;
-      cursor: pointer;
-      position: relative;
-      transition: transform 0.4s ease;
-    }
+#bloc-central {
+  position: absolute;
+  max-width: 65vw;
+  font-size: clamp(14px, 3vw, 20px);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 60px;
 
-    .card:hover { transform: translateY(-8px); }
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  transition: transform 2.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+  will-change: left, transform;
+}
 
-    .card:hover .card-light-yellow { opacity: 1; }
-    .card:hover .card-light-red  { opacity: 1; }
-    .card:hover .card-title        { color: var(--white-scene); }
-    .card:hover .card-author       { color: rgba(240, 234, 214, 0.6); }
+.label {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: rgba(220, 205, 175, 0.88);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 18px;
+}
 
-    .card-light-yellow,
-    .card-light-red {
-      position: absolute;
-      top: -30px;
-      width: 60px;
-      height: 200px;
-      opacity: 0;
-      transition: opacity 0.4s ease;
-      pointer-events: none;
-      filter: blur(22px);
-      border-radius: 50%;
-    }
+#label-un-pas {
+  display: flex;
+  align-items: flex-start;
+  padding: 0;
+}
 
-    .card-light-yellow {
-      left: -10px;
-      background: rgba(245, 200, 66, 0.25);
-    }
+#label-de-cote {
+  display: flex;
+  align-items: flex-end;
+  padding: 0;
+}
 
-    .card-light-red {
-      right: -10px;
-      background: rgba(192, 57, 43, 0.3);
-    }
+#label-un-pas svg,
+#label-de-cote svg {
+  max-width: 30vw;
+  display: flex;
+  align-items: flex-start;
+  padding: 0 10px;
+  justify-content: flex-end;
+}
 
-    .card-cover {
-      width: 110px;
-      height: 165px;
-      margin: 0 auto 16px;
-      padding: 0;
-      background: linear-gradient(135deg, #1a0a0a 0%, #2d1515 50%, #1a0a0a 100%);
-      border: 1px solid rgba(245, 200, 66, 0.2);
-      box-shadow:
-        -4px 0 12px rgba(245, 200, 66, 0.08),
-         4px 0 12px rgba(192, 57, 43, 0.1),
-         0 12px 30px rgba(0, 0, 0, 0.7);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-      transition: border-color 0.4s ease, box-shadow 0.4s ease;
-    }
+#label-un-pas svg{
+  margin-left: auto;
+}
 
-    .card:hover .card-cover {
-      border-color: rgba(245, 200, 66, 0.45);
-      box-shadow:
-        -6px 0 20px rgba(245, 200, 66, 0.18),
-         6px 0 20px rgba(192, 57, 43, 0.22),
-         0 16px 40px rgba(0, 0, 0, 0.8);
-    }
+#vline-mid {
+    height: 100%;
+}
 
-    .card-cover::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        to right,
-        rgba(245, 200, 66, 0.05) 0%,
-        transparent 50%,
-        rgba(192, 57, 43, 0.07) 100%
-      );
-    }
+.arm {
+  position: absolute;
+  height: 0.8px;
+  background: rgba(40, 100, 35, 0.55);
+  transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+}
 
-    .card-cover img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-      position: relative;
-      z-index: 1;
-    }
+.floating-word {
+  position: absolute;
+  font-family: 'Lora', serif;
+  font-style: italic;
+  font-size: 13px;
+  color: rgba(210, 150, 70, 0.85);
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: color 0.8s ease, opacity 0.8s ease;
+  opacity: 0;
+  cursor: default;
+}
 
-    .card-title {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 0.95rem;
-      letter-spacing: 0.08em;
-      color: rgba(240, 234, 214, 0.75);
-      text-align: center;
-      line-height: 1.2;
-      margin-bottom: 5px;
-      transition: color 0.4s ease;
-    }
+.floating-word.show {
+  color: rgba(200, 165, 90, 0.82);
+  pointer-events: all;
+  cursor: pointer;
+  opacity: 1;
+}
 
-    .card-author {
-      font-family: 'Courier Prime', monospace;
-      font-size: 0.62rem;
-      letter-spacing: 0.2em;
-      color: rgba(136, 136, 128, 0.7);
-      text-align: center;
-      text-transform: uppercase;
-      transition: color 0.4s ease;
-    }
+.floating-word:hover {
+  color: rgba(230, 195, 120, 1);
+}
+
+.menu-item {
+    position: absolute;
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: rgba(210, 150, 70, 0.9);
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+    opacity: 0;
+    cursor: pointer;
+    pointer-events: all;
+    transition: color 0.3s ease;
+    transform: translate(-50%, -50%);
+
+    background: rgba(140, 90, 30, 0.18);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    padding: 6px 14px;
+    border-radius: 2px;
+}
+
+.menu-item:hover {
+    color: rgba(240, 190, 100, 1);
+}

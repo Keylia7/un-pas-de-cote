@@ -1,0 +1,134 @@
+.world-500 {
+    background: #0c0f0a;
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#orbit-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.title-500 {
+    position: relative;
+    z-index: 10;
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(4rem, 12vw, 9rem);
+    color: #b87333;
+    letter-spacing: 0.08em;
+    pointer-events: none;
+    user-select: none;
+    text-shadow:
+        0 0 40px rgba(184, 115, 51, 0.4),
+        0 0 80px rgba(184, 115, 51, 0.15),
+        0 4px 20px rgba(0, 0, 0, 0.8);
+}
+
+#orbit-images {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.orbit-card {
+    position: absolute;
+    transform-origin: center center;
+    cursor: pointer;
+    pointer-events: all;
+    border-radius: 8px;
+    overflow: hidden;
+    border: none;
+
+    box-shadow:
+        0 0 0 1px rgba(184, 115, 51, 0.15),
+        0 4px 24px rgba(0, 0, 0, 0.6),
+        0 0 30px rgba(184, 115, 51, 0.08);
+
+    transition: opacity 0.3s ease, box-shadow 0.3s ease;
+}
+
+.orbit-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+    border-radius: 8px;
+}
+
+.orbit-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 8px;
+    background: radial-gradient(
+        ellipse at center,
+        transparent 40%,
+        rgba(10, 8, 6, 0.55) 100%
+    );
+    pointer-events: none;
+}
+
+.orbit-card:hover {
+    border-color: rgba(220, 205, 175, 0.3);
+}
+
+#orbit-images.has-hover .orbit-card:not(.selected) {
+    opacity: 0.3;
+}
+
+.orbit-veil {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%;
+    height: 100%;
+    background: rgba(20, 12, 5, 0.88);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 10px 12px;
+    gap: 6px;
+    border-radius: 0 8px 8px 0;
+
+    transform: translateX(100%);
+    transition: transform 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+    pointer-events: none;
+}
+
+.orbit-card.selected .orbit-veil {
+    transform: translateX(0);
+}
+
+.veil-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1em;
+    color: rgba(184, 115, 51, 0.95);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    padding-bottom: 6px;
+    border-bottom: 0.5px solid rgba(184, 115, 51, 0.35);
+    width: 100%;
+}
+
+.veil-desc {
+    padding-top: 12px;
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 0.8em;
+    color: rgba(220, 205, 175, 0.75);
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+}

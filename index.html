@@ -5,25 +5,41 @@
   <base href="./">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Un pas de côté</title>
-  <link rel="stylesheet" href="css/style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <div class="site-title">Un pas de côté</div>
+  <div class="world" id="world">
+    <canvas id="deni-canvas" style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;display:none;"></canvas>
+    <canvas id="deni-traces-canvas" style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;display:none;"></canvas>
+    <canvas id="curiosity-canvas" style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;display:none;"></canvas>
+    <canvas id="curiosity-bg-canvas" style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;display:none;"></canvas>
+    <canvas id="universe-bg-canvas" style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;display:none;"></canvas>
+    <canvas id="universe-canvas" style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;display:none;"></canvas>
 
-  <div class="grid">
-    <a class="card" href="pages/charles-yu_chinatown-interieur.html">
-      <div class="card-light-yellow"></div>
-      <div class="card-light-red"></div>
-      <div class="card-cover">
-        <img src="assets/images/book_cover/charles-yu_chinatown-interieur.jpg" alt="Couverture Chinatown, Intérieur — Charles Yu">
+
+    <div class="vline vline-top" id="vline-top"></div>
+    <div class="vline vline-bot" id="vline-bot"></div>
+    <svg id="vine-svg" style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;overflow:visible;"></svg>
+    <div id="bloc-central">
+      <div id="label-un-pas">
+        <svg style="height: 42px; width: 150px" >
+          <use href="assets/svg/icons.svg#logo-un-pas"/>
+        </svg>
       </div>
-      <div class="card-title">Chinatown,<br>Intérieur</div>
-      <div class="card-author">Charles Yu</div>
-    </a>
+      <div class="vline" id="vline-mid"></div>
+      <div id="label-de-cote">
+        <svg style="height: 42px; width: 150px">
+          <use href="assets/svg/icons.svg#logo-de-cote"/>
+        </svg>
+      </div>
+    </div>
+    <div id="arms-host"></div>
+    <div id="words-host"></div>
   </div>
 
+  <script src="js/main.js"></script>
 </body>
 </html>
