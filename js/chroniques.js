@@ -160,49 +160,32 @@ function createBackPattern() {
     return svg;
 }
 
-function createReadIcon() {
+async function createReadIcon() {
     const wrap = document.createElement('div');
     wrap.className = 'card-read-icon';
 
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('viewBox', '0 0 60 50');
-    svg.setAttribute('fill', 'none');
-    svg.setAttribute('stroke', 'rgba(30,25,15,0.65)');
-    svg.setAttribute('stroke-linecap', 'round');
-    svg.setAttribute('stroke-linejoin', 'round');
+    try {
+        const response = await fetch('assets/svg/plume_d_oie.svg');
+        const svgText = await response.text();
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(svgText, 'image/svg+xml');
+        const svg = doc.querySelector('svg');
 
-    // Plume — tuyau
-    const quill = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    quill.setAttribute('d', 'M 30 2 C 45 5 52 15 48 28 C 44 38 35 42 28 40 L 18 48');
-    quill.setAttribute('stroke-width', '0.8');
-    svg.appendChild(quill);
-
-    // Plume — barbes droites
-    const barbs1 = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    barbs1.setAttribute('d', 'M 30 2 C 20 8 14 18 18 48');
-    barbs1.setAttribute('stroke-width', '0.8');
-    svg.appendChild(barbs1);
-
-    // Barbes intérieures
-    const barbs2 = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    barbs2.setAttribute('d', 'M 38 8 C 30 12 24 20 22 32 M 44 16 C 36 18 30 26 28 36');
-    barbs2.setAttribute('stroke-width', '0.4');
-    svg.setAttribute('stroke', 'rgba(30,25,15,0.65)');
-    svg.appendChild(barbs2);
-
-    // Trait ondulé sous la plume — comme une signature
-    const wave = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    wave.setAttribute('d', 'M 8 46 Q 18 42 28 46 Q 38 50 48 46');
-    wave.setAttribute('stroke-width', '0.7');
-    wave.setAttribute('stroke', 'rgba(30,25,15,0.45)');
-    svg.appendChild(wave);
-
-    wrap.appendChild(svg);
+        if (svg) {
+            svg.removeAttribute('width');
+            svg.removeAttribute('height');
+            svg.style.width = '100%';
+            svg.style.height = '100%';
+            wrap.appendChild(svg);
+        }
+    } catch (e) {
+        console.error('Erreur chargement plume SVG', e);
+    }
 
     return wrap;
 }
 
-function createCard(chronique, index, total) {
+async function createCard(chronique, index, total) {
     const { transform, zIndex } = getCardTransform(index, total);
 
     const wrap = document.createElement('div');
@@ -245,7 +228,8 @@ function createCard(chronique, index, total) {
         veilText.appendChild(title);
         veilText.appendChild(author);
         veil.appendChild(veilText);
-        veil.appendChild(createReadIcon());
+        const icon = await createReadIcon();
+        veil.appendChild(icon);
         overlay.appendChild(veil);
         front.appendChild(overlay);
     }
@@ -282,7 +266,7 @@ function createCard(chronique, index, total) {
 }
 
 
-function deal() {
+async function deal() {
     cardsHand.innerHTML = '';
     flippedCards.clear();
 
@@ -290,13 +274,13 @@ function deal() {
     const count = Math.min(Math.max(currentDeck.length, 1), 7);
     drawnCards = pickCards(currentDeck, count);
 
-    drawnCards.forEach((chronique, i) => {
-        const card = createCard(chronique, i, drawnCards.length);
+    for (let i = 0; i < drawnCards.length; i++) {
+        const card = await createCard(drawnCards[i], i, drawnCards.length);
         card.style.opacity = '0';
         card.style.transition = 'opacity 0.5s ease, transform 0.7s cubic-bezier(0.4,0,0.2,1)';
         cardsHand.appendChild(card);
         setTimeout(() => { card.style.opacity = '1'; }, i * 120);
-    });
+    }
 }
 
 eyeWrap.addEventListener('click', () => {

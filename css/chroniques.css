@@ -189,8 +189,15 @@
 }
 
 .card-read-icon svg {
-    width: 32px;
-    height: 26px;
+    width: 40px;
+    height: 40px;
+    overflow: visible;
+}
+
+.card-read-icon svg path,
+.card-read-icon svg line {
+    stroke: rgba(30, 25, 15, 0.65);
+    fill: none;
 }
 
 .card-wrap.flipped .card-front:hover .card-read-icon {
